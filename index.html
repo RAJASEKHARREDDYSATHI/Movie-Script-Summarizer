@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Script Summarizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Movie Script Summarizer</h1>
+    <p>Upload a PDF or TXT file, or paste your movie script below.</p>
+
+    <div class="input-section">
+      <label for="fileInput">Choose File (.pdf or .txt):</label>
+      <input type="file" id="fileInput" accept=".pdf,.txt" />
+
+      <textarea id="textInput" placeholder="Or paste your script here..."></textarea>
+    </div>
+
+    <div class="controls">
+      <label for="summaryLength">Summary length (% of original):</label>
+      <input type="range" id="summaryLength" min="5" max="30" step="5" value="15" />
+      <span id="lengthValue">15%</span>
+      <button id="summarizeBtn">Summarize</button>
+    </div>
+
+    <div id="progress" class="hidden">⏳ Summarizing, please wait...</div>
+
+    <div class="output-section">
+      <h2>📝 Summary</h2>
+      <div id="summaryOutput"></div>
+
+      <h2>🔠 Frequent Tokens</h2>
+      <div id="tokensOutput"></div>
+
+      <div class="actions">
+        <button id="copyBtn">Copy Summary</button>
+        <button id="downloadBtn">Download Summary</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
